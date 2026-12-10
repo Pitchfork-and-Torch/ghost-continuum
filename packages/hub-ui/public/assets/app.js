@@ -22,7 +22,7 @@ import { createCommandPalette } from './command-palette.js';
 import { openHubEventStream } from './sse-client.js';
 
 const $ = (id) => document.getElementById(id);
-const VERSION = '3.7.2';
+const VERSION = '3.7.3';
 const CODENAME = 'Air-Gap Map';
 let ghostLanPanel = null;
 let currentView = 'overview';

@@ -1,5 +1,18 @@
 # Changelog
 
+## [3.7.3] - 2026-12-10 - Air-Gap Map
+
+### Public site
+- The share card prints v3.7.3. The JPEG on the site still said v3.7.1.
+- The FAQ asks what ships with Air-Gap Map. It no longer says Command Nexus 3.6.
+- The security policy lists 3.7.x as a supported line.
+- The architecture diagram stamp matches v3.7.3.
+- The demo map and the quick-action bar expose their names to assistive tech. Dismiss controls use a lighter slate so the mark clears contrast on the dark background.
+- The wrangler dev dependency no longer pulls the vulnerable `ws` release. The core engine still has zero npm dependencies.
+
+### Behavior
+- Command Nexus map behavior is unchanged from 3.7.2.
+
 ## [Unreleased] - Hub gateway, live stream, and restore
 
 No version bump. Map behavior stays 3.7.2 Air-Gap Map.

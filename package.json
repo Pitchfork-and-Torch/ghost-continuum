@@ -1,7 +1,8 @@
 {
   "name": "ghost-continuum",
-  "version": "3.7.2",
-  "description": "Living Digital Immune System - v3.7.2 Air-Gap Map. Vendored Three.js r160 holographic map, Crystal Seal silent spawn, portable exe, Command Nexus. Zero core deps.",
+  "version": "3.7.3",
+  "description": "Living Digital Immune System - v3.7.3 Air-Gap Map. Vendored Three.js r160 holographic map, Crystal Seal silent spawn, portable exe, Command Nexus. Zero core deps.",
+  "homepage": "https://ghost.jonbailey.xyz/",
   "type": "module",
   "bin": {
     "ghost-continuum": "./bin/ghost-continuum.js"

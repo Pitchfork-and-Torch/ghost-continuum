@@ -1,4 +1,4 @@
-# Hub UI vendor notes (v3.7.2 Air-Gap Map)
+# Hub UI vendor notes (v3.7.3 Air-Gap Map)
 
 ## Three.js (local only)
 

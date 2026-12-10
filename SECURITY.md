@@ -4,6 +4,7 @@
 
 | Version | Supported |
 |---------|-----------|
+| 3.7.x   | Yes       |
 | 3.6.x   | Yes       |
 | 3.5.x   | Yes       |
 | 3.4.x   | Best effort |

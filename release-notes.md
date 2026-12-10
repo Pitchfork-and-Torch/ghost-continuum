@@ -1,6 +1,6 @@
-# Ghost Continuum v3.7.2 - Air-Gap Map
+# Ghost Continuum v3.7.3 - Air-Gap Map
 
-3.7.2 refreshes the architecture card and version stamps. Map behavior is unchanged from 3.7.1.
+3.7.3 prints v3.7.3 on the public share card. The previous JPEG still said v3.7.1. The FAQ names Air-Gap Map instead of Command Nexus 3.6. The security policy lists 3.7.x. The architecture diagram stamp matches this version. Map behavior is unchanged from 3.7.2. The wrangler dev dependency no longer pulls the vulnerable ws release. The core engine still has zero npm dependencies.
 
 ## Access
 

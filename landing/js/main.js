@@ -284,7 +284,7 @@
 
   function init() {
     root.dataset.membrane = '3.6';
-    root.dataset.version = '3.7.2';
+    root.dataset.version = '3.7.3';
     initYear();
     initScrollProgress();
     initNav();

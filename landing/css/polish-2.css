@@ -324,7 +324,7 @@ body::before {
   color: #c8e4e0;
 }
 .code-block pre .tok-cmd { color: #7ad8d0; }
-.code-block pre .tok-comment { color: #6b7a8c; }
+.code-block pre .tok-comment { color: var(--fg-subtle); }
 .copy-btn.is-success {
   color: #061016 !important;
   background: var(--success) !important;

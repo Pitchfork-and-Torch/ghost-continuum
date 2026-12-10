@@ -1,4 +1,4 @@
-# Ghost Continuum v3.7.2 - Air-Gap Map
+# Ghost Continuum v3.7.3 - Air-Gap Map
 
 <p align="center">
  <img src="assets/ghost-continuum-logo.png" alt="Ghost Continuum" width="320" />
@@ -6,7 +6,7 @@
 
 <p align="center">
  <a href="https://ghost.jonbailey.xyz/"><img src="https://img.shields.io/badge/live-ghost.jonbailey.xyz-5ec8c0?style=flat-square" alt="live" /></a>
- <img src="https://img.shields.io/badge/version-3.7.2-5ec8c0?style=flat-square" alt="version" />
+ <img src="https://img.shields.io/badge/version-3.7.3-5ec8c0?style=flat-square" alt="version" />
  <img src="https://img.shields.io/badge/design-Air--Gap_Map-8eb8c8?style=flat-square" alt="design" />
  <img src="https://img.shields.io/badge/node-%3E%3D18-5ec8c0?style=flat-square" alt="node" />
  <img src="https://img.shields.io/badge/core%20deps-zero-6bc4a0?style=flat-square" alt="zero deps" />
@@ -16,7 +16,7 @@
 
 > *The immune system that watches back.*
 
-**Ghost Continuum** is a local-first **Living Digital Immune System**: polymorphic deception that evolves, morphs, contains, and seals. Version **3.7.2 Air-Gap Map** keeps the vendored Three.js r160 map and refreshes the architecture card. Behavior is unchanged from 3.7.1. Crystal Seal silent Windows spawn is unchanged.
+**Ghost Continuum** is a local-first **Living Digital Immune System**: polymorphic deception that evolves, morphs, contains, and seals. Version **3.7.3 Air-Gap Map** keeps the vendored Three.js r160 map. The public share card and version stamps match this release. Crystal Seal silent Windows spawn is unchanged.
 
 ```
 listen · breed · morph · remember · seal · evolve · contain
@@ -35,6 +35,15 @@ npm start
 **Public site:** https://ghost.jonbailey.xyz/ · **Preview:** https://ghost.jonbailey.xyz/hub/
 
 ---
+
+## What's new in v3.7.3 Air-Gap Map
+
+| Pillar | Capability |
+|--------|------------|
+| **Share card** | The public card prints v3.7.3. The previous JPEG still said v3.7.1. |
+| **FAQ** | The Air-Gap Map question no longer says Command Nexus 3.6. |
+| **Support** | The security policy lists 3.7.x. |
+| **Behavior** | Map behavior is unchanged from 3.7.2. |
 
 ## What's new in v3.7.2 Air-Gap Map
 
