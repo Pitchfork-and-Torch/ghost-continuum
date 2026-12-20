@@ -12,7 +12,6 @@ head_sampling_rate = 1
 [vars]
 SITE_SEED = "example.com"
 UPSTREAM = "example.pages.dev"
-DEPLOY_PAGE = "https://ghost.example.com/"
 
 [[kv_namespaces]]
 binding = "DM_KV"
