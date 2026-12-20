@@ -65,15 +65,8 @@ try {
 
 try {
   const html = await fetch('https://jonbailey.xyz/').then((r) => r.text());
-  const deployUrl = html.match(/var U="([^"]+)"/)?.[1];
-  record(
-    'edge deploy CTA (absolute URL)',
-    deployUrl === 'https://ghost.jonbailey.xyz/',
-    deployUrl || 'missing',
-  );
   record('edge sentinel script inject', html.includes('/.__dm/sentinel.js'), '');
 } catch (e) {
-  record('edge deploy CTA', false, e.message);
   record('edge sentinel script inject', false, e.message);
 }
 

@@ -28,8 +28,6 @@ export async function runPassiveDrill(baseUrl, options = {}) {
     const injected =
       html.includes('/.__dm/sentinel.js')
       || html.includes('data-dm-protected')
-      || html.includes('gc-deploy-cta')
-      || html.includes('gc-ghost-sprite')
       || html.includes('dm-passive-v2')
       || html.includes('dm-passive-injected');
     return {

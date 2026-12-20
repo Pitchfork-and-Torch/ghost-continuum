@@ -1,4 +1,7 @@
 import assert from 'assert';
+import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
 
 // Minimal regression: upstream HTML injection reads body once
 const TRIPWIRE = '/.__dm/tripwire';
@@ -19,5 +22,14 @@ assert.ok(injected.includes('</head>') || injected.includes('ok'), 'html preserv
 // Status path constants
 assert.strictEqual(STATUS, '/.__dm/status');
 assert.strictEqual(TRIPWIRE, '/.__dm/tripwire');
+
+// The edge worker injects only the tripwire sentinel. No floating promo / CTA markup.
+const workerSrc = fs.readFileSync(
+  path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../packages/edge/worker.js'),
+  'utf8',
+);
+for (const token of ['gc-ghost-wrap', 'gc-ghost-sprite', 'gc-deploy-cta', 'DEPLOY_PAGE']) {
+  assert.ok(!workerSrc.includes(token), `edge worker must not inject promo token: ${token}`);
+}
 
 console.log('edge-worker: OK');

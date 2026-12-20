@@ -1,5 +1,11 @@
 # Changelog
 
+## [Unreleased] - Edge: no floating promo
+
+### Edge worker
+- The edge worker no longer injects the floating Ghost Continuum ghost icon and its "deploy" panel into proxied HTML. It injects only the tripwire sentinel script. The `DEPLOY_PAGE` var is no longer read; remove it from `wrangler.toml`.
+- Passive drill and the jonbailey functionality probe detect injection by the sentinel script only.
+
 ## [3.7.2] - 2026-10-11 - Card refresh
 
 Architecture infographic and public stamps print 3.7.2.

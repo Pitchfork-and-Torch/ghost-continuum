@@ -124,146 +124,10 @@ function upstreamHeaders(request) {
   return headers;
 }
 
-/** Demo song pages - keep them free of the Ghost Continuum mascot CTA. */
-function isDemoSongPage(pathname) {
-  return /^\/(crash-into-nowhere|hello-i-yell)(\/|$)/i.test(pathname || '');
-}
-
-function deployCtaInline(deployUrl) {
-  const repoUrl = 'https://github.com/Pitchfork-and-Torch/ghost-continuum';
-  const src = `
-(function(){
-  "use strict";
-  var U = ${JSON.stringify(deployUrl)};
-  var REPO = ${JSON.stringify(repoUrl)};
-  if (!U || location.hostname === "ghost.jonbailey.xyz") return;
-  // Grief Eater free demos: no promo ghost (music-first pages)
-  if (/^\\/(crash-into-nowhere|hello-i-yell)(\\/|$)/i.test(location.pathname)) return;
-  try { sessionStorage.removeItem("gc-cta-off"); } catch (e) {}
-
-  var ghostSvg = '<svg viewBox="0 0 32 40" width="20" height="25" aria-hidden="true">'
-    + '<path fill="#5EB8FF" opacity=".92" d="M16 3C9 3 4 9 4 16v15c0 2.2 1.2 4 3.4 4 1.6 0 2.8-.8 3.6-1.8.8 1 2 1.8 3.6 1.8 1.6 0 2.8-.8 3.6-1.8.8 1 2 1.8 3.6 1.8 2.2 0 3.4-1.8 3.4-4V16c0-7-5-13-11-13zm-4.5 15.5a2.2 2.2 0 110-4.4 2.2 2.2 0 010 4.4zm9 0a2.2 2.2 0 110-4.4 2.2 2.2 0 010 4.4z"/>'
-    + '</svg>';
-
-  function boot() {
-    if (!document.body || document.getElementById("gc-ghost-wrap")) return;
-
-    var isTheater = /^\\/theater(\\/|$)/.test(location.pathname);
-
-    var wrap = document.createElement("div");
-    wrap.id = "gc-ghost-wrap";
-    wrap.style.cssText = isTheater
-      ? "position:fixed;bottom:max(4.75rem,calc(env(safe-area-inset-bottom,0px) + 4.75rem));left:max(1.35rem,calc(env(safe-area-inset-left,0px) + 0.75rem));top:auto;right:auto;z-index:35;pointer-events:auto;font:12px/1.5 ui-monospace,monospace"
-      : "position:fixed;top:max(18px,env(safe-area-inset-top,0px));left:max(78px,calc(env(safe-area-inset-left,0px) + 78px));z-index:10120;pointer-events:auto;font:12px/1.5 ui-monospace,monospace";
-
-    var sprite = document.createElement("button");
-    sprite.type = "button";
-    sprite.id = "gc-ghost-sprite";
-    sprite.setAttribute("aria-expanded", "false");
-    sprite.setAttribute("aria-controls", "gc-deploy-cta");
-    sprite.setAttribute("aria-label", "Ghost Continuum - hover or click for details");
-    sprite.style.cssText = "display:flex;align-items:center;justify-content:center;width:28px;height:32px;padding:0;border:0;background:transparent;cursor:pointer;"
-      + "filter:drop-shadow(0 0 3px rgba(94,184,255,.55));transition:transform .15s ease,filter .15s ease";
-    sprite.innerHTML = ghostSvg;
-
-    var panel = document.createElement("div");
-    panel.id = "gc-deploy-cta";
-    panel.setAttribute("role", "dialog");
-    panel.setAttribute("aria-label", "Ghost Continuum");
-    panel.hidden = true;
-    panel.style.cssText = isTheater
-      ? "position:absolute;bottom:0;left:34px;top:auto;right:auto;opacity:0;visibility:hidden;pointer-events:none;"
-        + "transition:opacity .2s ease,visibility .2s ease,transform .2s ease;transform:translateY(6px);"
-        + "width:min(300px,calc(100vw - 4.5rem));padding:12px 14px 10px;"
-        + "background:linear-gradient(145deg,rgba(18,40,72,.62),rgba(8,18,36,.72));backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25);"
-        + "border:1px solid rgba(120,190,255,.38);border-radius:10px;color:#c5daf5;"
-        + "box-shadow:0 12px 36px rgba(12,40,80,.42),inset 0 1px 0 rgba(180,220,255,.18)"
-      : "position:absolute;top:-6px;left:30px;opacity:0;visibility:hidden;pointer-events:none;"
-        + "transition:opacity .2s ease,visibility .2s ease,transform .2s ease;transform:translateY(4px);"
-        + "width:min(300px,calc(100vw - 90px));padding:12px 14px 10px;"
-        + "background:linear-gradient(145deg,rgba(18,40,72,.62),rgba(8,18,36,.72));backdrop-filter:blur(14px) saturate(1.25);-webkit-backdrop-filter:blur(14px) saturate(1.25);"
-        + "border:1px solid rgba(120,190,255,.38);border-radius:10px;color:#c5daf5;"
-        + "box-shadow:0 12px 36px rgba(12,40,80,.42),inset 0 1px 0 rgba(180,220,255,.18)";
-
-    panel.innerHTML = '<button type="button" id="gc-cta-x" aria-label="Close" style="position:absolute;top:6px;right:8px;background:transparent;border:0;color:#7aa8d4;font-size:16px;cursor:pointer;padding:2px 4px;line-height:1">×</button>'
-      + '<p style="margin:0 0 6px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6EC8FF">Ghost Continuum</p>'
-      + '<p style="margin:0 0 10px;font-size:12px;line-height:1.45;color:#9ec5ef">This site runs an open-source <strong style="color:#e0f0ff;font-weight:600">Living Deception Continuum</strong> - polymorphic honeypots, edge tripwires, and Merkle-sealed forensics. Defensive only.</p>'
-      + '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px">'
-      + '<a href="' + U + '" style="padding:5px 10px;border:1px solid rgba(120,190,255,.5);color:#6EC8FF;text-decoration:none;border-radius:4px;font-size:11px;background:rgba(40,100,180,.18)">Install guide</a>'
-      + '<a href="' + REPO + '" target="_blank" rel="noopener" style="padding:5px 10px;border:1px solid rgba(120,190,255,.28);color:#8ec4f0;text-decoration:none;border-radius:4px;font-size:11px;background:rgba(20,50,90,.2)">GitHub repo</a>'
-      + '<a href="' + U + 'hub/" style="padding:5px 10px;border:1px solid rgba(120,190,255,.28);color:#8ec4f0;text-decoration:none;border-radius:4px;font-size:11px;background:rgba(20,50,90,.2)">Command Nexus</a>'
-      + '</div>'
-      + '<p style="margin:0;font-size:10px;color:#6a90b8;letter-spacing:.02em">git clone → npm run setup → npm start</p>';
-
-    var open = false;
-    var hideTimer = null;
-
-    function setOpen(next) {
-      open = next;
-      sprite.setAttribute("aria-expanded", next ? "true" : "false");
-      panel.hidden = !next;
-      panel.style.opacity = next ? "1" : "0";
-      panel.style.visibility = next ? "visible" : "hidden";
-      panel.style.pointerEvents = next ? "auto" : "none";
-      panel.style.transform = next ? "none" : (isTheater ? "translateY(6px)" : "translateY(4px)");
-      sprite.style.filter = next ? "drop-shadow(0 0 5px rgba(94,184,255,.7))" : "drop-shadow(0 0 3px rgba(94,184,255,.55))";
-      sprite.style.transform = next ? "scale(1.05)" : "none";
-    }
-
-    function scheduleHide() {
-      clearTimeout(hideTimer);
-      hideTimer = setTimeout(function() { setOpen(false); }, 120);
-    }
-
-    function cancelHide() { clearTimeout(hideTimer); }
-
-    wrap.addEventListener("mouseenter", function() { cancelHide(); setOpen(true); });
-    wrap.addEventListener("mouseleave", scheduleHide);
-    wrap.addEventListener("focusin", function() { cancelHide(); setOpen(true); });
-    wrap.addEventListener("focusout", function(e) {
-      if (!wrap.contains(e.relatedTarget)) scheduleHide();
-    });
-
-    sprite.addEventListener("click", function(e) {
-      e.preventDefault();
-      e.stopPropagation();
-      setOpen(!open);
-    });
-
-    wrap.appendChild(sprite);
-    wrap.appendChild(panel);
-    document.body.appendChild(wrap);
-
-    panel.querySelector("#gc-cta-x").addEventListener("click", function(e) {
-      e.stopPropagation();
-      setOpen(false);
-    });
-
-    document.addEventListener("click", function(e) {
-      if (open && !wrap.contains(e.target)) setOpen(false);
-    });
-
-    document.addEventListener("keydown", function(e) {
-      if (e.key === "Escape" && open) setOpen(false);
-    });
-  }
-
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
-  else boot();
-})();`;
-  return src.replace(/\n\s*/g, '');
-}
-
-function injectSentinel(html, deployUrl) {
+function injectSentinel(html) {
   const headTag = `<script src="${SENTINEL}" data-dm-protected defer></script>`;
-  const cta = deployUrl ? `<script>${deployCtaInline(deployUrl)}</script>` : '';
-  if (html.includes('</body>')) {
-    return html
-      .replace('</head>', `${headTag}</head>`)
-      .replace('</body>', `${cta}</body>`);
-  }
-  if (html.includes('</head>')) return html.replace('</head>', `${headTag}${cta}</head>`);
-  return html + headTag + cta;
+  if (html.includes('</head>')) return html.replace('</head>', `${headTag}</head>`);
+  return html + headTag;
 }
 
 export default {
@@ -273,10 +137,6 @@ export default {
     const ip = request.headers.get('cf-connecting-ip') || 'unknown';
     const siteSeed = env.SITE_SEED || 'example.com';
     const upstreamHost = env.UPSTREAM || 'example.pages.dev';
-    const deployPath = env.DEPLOY_PAGE || 'https://ghost.jonbailey.xyz/';
-    const deployUrl = deployPath.startsWith('http')
-      ? deployPath
-      : new URL(deployPath, url.origin).href;
 
     let state = await loadObserver(kv, siteSeed, 0);
 
@@ -346,9 +206,7 @@ export default {
     const ct = upstream.headers.get('content-type') || '';
     if (ct.includes('text/html') && request.method === 'GET') {
       const html = await upstream.text();
-      // Inject tripwire always; hide Ghost Continuum CTA on demo song pages
-      const ctaUrl = isDemoSongPage(url.pathname) ? '' : deployUrl;
-      const injected = injectSentinel(html, ctaUrl);
+      const injected = injectSentinel(html);
       // Preserve origin security/cache headers (Pages _headers). Do not strip CSP/HSTS.
       const headers = passThroughResponseHeaders(upstream.headers);
       headers.set('Content-Type', ct.includes('charset') ? ct : 'text/html; charset=utf-8');
